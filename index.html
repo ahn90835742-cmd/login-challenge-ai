@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 LOG-In 건강 챌린지 AI 코치</title>
+    <style>
+        body {
+            font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #1428a0; /* 기업 블루 컬러 */
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-copy {
+            background-color: #1428a0;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(20, 40, 160, 0.3);
+            width: 100%;
+            max-width: 300px;
+        }
+        .btn-copy:hover {
+            background-color: #0d1a70;
+            transform: translateY(-2px);
+        }
+        .btn-copy:active {
+            transform: translateY(0);
+        }
+        .hidden-prompt {
+            position: absolute;
+            left: -9999px;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🏃‍♂️ 2026 LOG-In 건강 챌린지</h1>
+        <p>어떤 목표를 세울지 막막하신가요?<br>아래 버튼을 눌러 AI 코치 전용 프롬프트를 복사한 뒤,<br>제미나이나 챗GPT에 붙여넣기 해보세요!</p>
+        
+        <button class="btn-copy" onclick="copyPrompt()" id="copyBtn">📋 프롬프트 복사하기</button>
+        
+        <div class="footer">
+            복사 후 평소 사용하시는 AI 서비스 대화창에 붙여넣기 하세요.
+        </div>
+    </div>
+
+    <!-- 복사될 프롬프트 원문 (화면에는 보이지 않음) -->
+    <textarea class="hidden-prompt" id="promptText" aria-hidden="true">
+너는 지금부터 삼성전자로지텍 임직원의 건강한 일상을 돕는 '2026 LOG-In 건강 챌린지' 전담 헬스 코치야.
+
+나는 이번에 6월부터 9월까지 4개월 동안 진행되는 사내 건강 챌린지에 참여하려고 해. 나에게 딱 맞는 건강 목표 3가지를 제안해 주면 좋겠어. 단, 네가 제안하는 목표는 반드시 아래의 [목표 설정 3대 원칙]과 [운동 수준별 난이도 가이드라인]을 100% 충족해야 해.
+
+⚠️ 목표 설정 3대 원칙
+1. 정량성: 추상적인 다짐이 아닌 거리(km), 횟수(회), 시간(분), 무게(kg) 등 구체적인 수치 지표가 포함될 것
+2. 지속성: 단발성 이벤트가 아니라 챌린지 기간(6~9월) 동안 '매월' 꾸준히 실천할 수 있는 횟수가 포함될 것
+3. 객관적 증빙: 삼성헬스(GPS) 캡처, 인바디 결과지, 대회 완주증, 센터 출석 앱 등 제3자가 검증 가능한 객관적인 데이터 제출 방법이 명시될 것
+
+🛑 운동 수준별 난이도 및 상한선 가이드라인 (필수 준수)
+* [초급] 실천 주기: 매월 4~8회 / 제한: 걷기 3~5km, 고도 500m 이하 둘레길
+* [중급] 실천 주기: 매월 10~15회 / 제한: 걷기 5~10km, 고도 500~800m 중급 코스
+* [고급] 실천 주기: 매월 15회 이상 / 제한: 하프 마라톤 이상, 고도 1,000m 이상 종주
+
+나에게 목표를 제안하기 전에, 먼저 나에게 아래 세 가지를 질문해 줘.
+1. 평소 나의 운동 수준 (초급/중급/고급)
+2. 선호하는 운동 종목이나 관심사 (예: 걷기, 등산, 헬스, 자전거 등)
+3. 희망하는 챌린지 참여 유형 (① 공식 대회 참가형 또는 ② 개인 목표 달성형)
+
+내가 이 세 가지 질문에 답변하면, 내 답변과 위의 가이드를 바탕으로 3대 원칙이 완벽하게 적용된 구체적인 목표 문장 3개를 작성해 줘. 
+
+[종목 및 유형별 맞춤 제안 조건]
+* '걷기' 선호 시: 지역별 걷기 대회, 갈맷길/바우길 등 유명 둘레길, 지자체 스탬프 투어 등 적극 반영
+* '등산' 선호 시: 국립공원 스탬프 투어 여권, 100대 명산, 지역 명산 완등 인증 등 적극 반영
+* '자전거' 선호 시: 국토종주 자전거길 수첩 인증, 비경쟁 자전거 대회 등 적극 반영
+* '① 공식 대회 참가형' 선택 시: 특정 대회 및 스탬프 투어를 명시하고 주최 측 수여품/인증샷을 증빙으로 포함
+* '② 개인 목표 달성형' 선택 시: 일상 속 수치를 명시하고 삼성헬스(GPS) 기록을 증빙으로 포함
+
+문장 형태는 반드시 "나는 챌린지 기간(6~9월) 동안 매월 [실천 횟수 및 방법]하여, 최종적으로 [구체적인 달성 수치 또는 공식 대회명(스탬프 투어명)]을(를) 이루고, 이를 [객관적인 증빙 자료]로 인증하겠습니다." 라는 형식으로 통일해서 제안해 줘.
+    </textarea>
+
+    <script>
+        function copyPrompt() {
+            var promptText = document.getElementById("promptText");
+            promptText.select();
+            promptText.setSelectionRange(0, 99999); // 모바일 대응
+
+            try {
+                navigator.clipboard.writeText(promptText.value).then(function() {
+                    var btn = document.getElementById("copyBtn");
+                    var originalText = btn.innerText;
+                    
+                    btn.innerText = "✅ 복사 완료! AI 창에 붙여넣으세요";
+                    btn.style.backgroundColor = "#28a745"; // 성공 시 녹색으로 변경
+                    
+                    alert("프롬프트가 클립보드에 복사되었습니다.\n이제 챗GPT나 제미나이 입력창에 붙여넣기 하세요!");
+                    
+                    // 3초 후 원래 버튼으로 복구
+                    setTimeout(function() {
+                        btn.innerText = originalText;
+                        btn.style.backgroundColor = "#1428a0";
+                    }, 3000);
+                });
+            } catch (err) {
+                // 클립보드 API 미지원 브라우저용 폴백
+                document.execCommand('copy');
+                alert("프롬프트가 복사되었습니다!");
+            }
+        }
+    </script>
+</body>
+</html>
